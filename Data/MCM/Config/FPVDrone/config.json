@@ -1,0 +1,889 @@
+{
+  "modName": "FPVDrone",
+  "displayName": "FPV Drone",
+  "minMcmVersion": 2,
+  "content": [
+    {
+      "type": "section",
+      "text": "Drone controls",
+      "fpvTextKey": "mcm.controls"
+    },
+    {
+      "type": "text",
+      "text": "0.1.53 · Check your installation under Diagnostics.",
+      "fpvTextKey": "mcm.version"
+    },
+    {
+      "type": "section",
+      "text": "Flight input device",
+      "fpvTextKey": "mcm.deviceSection"
+    },
+    {
+      "id": "iInputPriority:Controllers",
+      "type": "dropdown",
+      "text": "Input priority",
+      "help": "Saved between sessions. A connected controller has priority by default; otherwise keyboard and mouse are used. Keyboard priority keeps them active with a controller connected. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "Controller (automatic)",
+          "Keyboard and mouse"
+        ]
+      },
+      "fpvTextKey": "mcm.priority",
+      "fpvHelpKey": "mcm.priorityHelp",
+      "fpvOptionKeys": {
+        "0": "mcm.autoController",
+        "1": "device.keyboard"
+      }
+    },
+    {
+      "id": "iDeviceChoice:Controllers",
+      "type": "dropdown",
+      "text": "Preferred device",
+      "help": "Controller priority uses this connected device first, then another detected controller. If no controller is available, keyboard and mouse are used. Selecting keyboard here saves keyboard priority; selecting a controller enables controller priority. Applies to the next flight. F10 cancels in an emergency.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "listFromProperty": {
+          "form": "FPVDrone.esp|800",
+          "scriptName": "FPVDroneQuestScript",
+          "propertyName": "FPVTransitionControllerDevices"
+        }
+      },
+      "fpvTextKey": "mcm.preferred",
+      "fpvHelpKey": "mcm.preferredHelp"
+    },
+    {
+      "type": "text",
+      "text": "Device status",
+      "textFromStringProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionControllerStatus"
+      },
+      "fpvTextKey": "mcm.deviceStatus"
+    },
+    {
+      "id": "RefreshControllers",
+      "type": "button",
+      "text": "Refresh devices",
+      "help": "Refresh after connecting or disconnecting a gamepad or USB transmitter. Keyboard and mouse are always available.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionRefreshControllers"
+      },
+      "fpvTextKey": "mcm.refresh",
+      "fpvHelpKey": "mcm.refreshHelp"
+    },
+    {
+      "id": "iControllerLayout:Controllers",
+      "type": "dropdown",
+      "text": "Axis layout",
+      "help": "Automatic mode assigns axes and inversion for Xbox/XInput or DualShock 4. DualShock 4 uses Z/Rz for the right stick and Rx/Ry for triggers. The axes below show the actual mapping. Use manual mode for USB FPV transmitters or custom mappings. Detonate and cancel bindings are saved separately. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "Automatic (Xbox / DualShock 4)",
+          "Manual (FPV / other devices)"
+        ]
+      },
+      "fpvTextKey": "mcm.layout",
+      "fpvHelpKey": "mcm.layoutHelp",
+      "fpvOptionKeys": {
+        "0": "mcm.autoLayout",
+        "1": "mcm.manualLayout"
+      }
+    },
+    {
+      "id": "ApplyControllerLayout",
+      "type": "button",
+      "text": "Apply axis layout",
+      "help": "Reapply automatic axes and inversion for the selected gamepad. Manual mappings are retained. For FPV transmitters, select manual mode and assign channels yourself; calibrate in Windows if needed.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionApplyControllerLayout"
+      },
+      "fpvTextKey": "mcm.applyLayout",
+      "fpvHelpKey": "mcm.applyHelp"
+    },
+    {
+      "type": "text",
+      "text": "Mode 2: left stick controls throttle/yaw; right stick controls roll/pitch. Xbox: X/Y and Rx/Ry; DualShock 4: X/Y and Z/Rz. USB FPV channel order varies: use manual layout. The rest of the game can stay on keyboard and mouse.",
+      "fpvTextKey": "mcm.mode2"
+    },
+    {
+      "type": "section",
+      "text": "Press to bind — keyboard and mouse",
+      "fpvTextKey": "mcm.keySection"
+    },
+    {
+      "type": "text",
+      "text": "Select an action, release all buttons, then press the desired input. Esc cancels capture; Delete clears the binding. You can also use the buttons below. Bindings are saved and apply to the next flight. Launch still uses the game's grenade control.",
+      "fpvTextKey": "mcm.bindInstructions"
+    },
+    {
+      "id": "BindKeyThrottleUp",
+      "type": "button",
+      "text": "Increase throttle",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 0
+      },
+      "help": "Press to capture a keyboard key or mouse button.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindKeyThrottleUp"
+      },
+      "fpvTextKey": "action.throttleUp",
+      "fpvHelpKey": "mcm.bindKeyHelp"
+    },
+    {
+      "id": "BindKeyThrottleDown",
+      "type": "button",
+      "text": "Decrease throttle",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 1
+      },
+      "help": "Press to capture a keyboard key or mouse button.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindKeyThrottleDown"
+      },
+      "fpvTextKey": "action.throttleDown",
+      "fpvHelpKey": "mcm.bindKeyHelp"
+    },
+    {
+      "id": "BindKeyYawLeft",
+      "type": "button",
+      "text": "Yaw left",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 2
+      },
+      "help": "Press to capture a keyboard key or mouse button.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindKeyYawLeft"
+      },
+      "fpvTextKey": "action.yawLeft",
+      "fpvHelpKey": "mcm.bindKeyHelp"
+    },
+    {
+      "id": "BindKeyYawRight",
+      "type": "button",
+      "text": "Yaw right",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 3
+      },
+      "help": "Press to capture a keyboard key or mouse button.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindKeyYawRight"
+      },
+      "fpvTextKey": "action.yawRight",
+      "fpvHelpKey": "mcm.bindKeyHelp"
+    },
+    {
+      "id": "BindKeyDetonate",
+      "type": "button",
+      "text": "Detonate",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 4
+      },
+      "help": "Press to capture a keyboard key or mouse button.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindKeyDetonate"
+      },
+      "fpvTextKey": "action.detonate",
+      "fpvHelpKey": "mcm.bindKeyHelp"
+    },
+    {
+      "id": "BindKeyAbort",
+      "type": "button",
+      "text": "Cancel flight",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 5
+      },
+      "help": "Press to capture a keyboard key or mouse button.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindKeyAbort"
+      },
+      "fpvTextKey": "action.cancel",
+      "fpvHelpKey": "mcm.bindKeyHelp"
+    },
+    {
+      "type": "section",
+      "text": "Press to bind — gamepad / FPV transmitter",
+      "fpvTextKey": "mcm.padSection"
+    },
+    {
+      "id": "BindPadThrottleUp",
+      "type": "button",
+      "text": "Increase throttle",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 6
+      },
+      "help": "Press to capture a button on the preferred connected XInput/DirectInput controller. Configure analog axes separately.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindPadThrottleUp"
+      },
+      "fpvTextKey": "action.throttleUp",
+      "fpvHelpKey": "mcm.bindPadHelp"
+    },
+    {
+      "id": "BindPadThrottleDown",
+      "type": "button",
+      "text": "Decrease throttle",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 7
+      },
+      "help": "Press to capture a button on the preferred connected XInput/DirectInput controller. Configure analog axes separately.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindPadThrottleDown"
+      },
+      "fpvTextKey": "action.throttleDown",
+      "fpvHelpKey": "mcm.bindPadHelp"
+    },
+    {
+      "id": "BindPadYawLeft",
+      "type": "button",
+      "text": "Yaw left",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 8
+      },
+      "help": "Press to capture a button on the preferred connected XInput/DirectInput controller. Configure analog axes separately.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindPadYawLeft"
+      },
+      "fpvTextKey": "action.yawLeft",
+      "fpvHelpKey": "mcm.bindPadHelp"
+    },
+    {
+      "id": "BindPadYawRight",
+      "type": "button",
+      "text": "Yaw right",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 9
+      },
+      "help": "Press to capture a button on the preferred connected XInput/DirectInput controller. Configure analog axes separately.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindPadYawRight"
+      },
+      "fpvTextKey": "action.yawRight",
+      "fpvHelpKey": "mcm.bindPadHelp"
+    },
+    {
+      "id": "BindPadDetonate",
+      "type": "button",
+      "text": "Detonate",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 10
+      },
+      "help": "Press to capture a button on the preferred connected XInput/DirectInput controller. Configure analog axes separately.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindPadDetonate"
+      },
+      "fpvTextKey": "action.detonate",
+      "fpvHelpKey": "mcm.bindPadHelp"
+    },
+    {
+      "id": "BindPadAbort",
+      "type": "button",
+      "text": "Cancel flight",
+      "textFromStringArrayProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingLabels",
+        "index": 11
+      },
+      "help": "Press to capture a button on the preferred connected XInput/DirectInput controller. Configure analog axes separately.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionBindPadAbort"
+      },
+      "fpvTextKey": "action.cancel",
+      "fpvHelpKey": "mcm.bindPadHelp"
+    },
+    {
+      "type": "text",
+      "text": "Binding capture",
+      "textFromStringProperty": {
+        "form": "FPVDrone.esp|800",
+        "scriptName": "FPVDroneQuestScript",
+        "propertyName": "FPVTransitionBindingStatus"
+      },
+      "fpvTextKey": "mcm.capture"
+    },
+    {
+      "id": "CancelBindingCapture",
+      "type": "button",
+      "text": "Cancel capture",
+      "help": "Cancel capture and keep the previous binding. Esc also cancels capture.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionCancelBindingButton"
+      },
+      "fpvTextKey": "mcm.cancelCapture",
+      "fpvHelpKey": "mcm.cancelCaptureHelp"
+    },
+    {
+      "id": "ClearBinding",
+      "type": "button",
+      "text": "Clear selected binding",
+      "help": "Clear the last selected action's binding. Other bindings are retained.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionClearBinding"
+      },
+      "fpvTextKey": "mcm.clear",
+      "fpvHelpKey": "mcm.clearHelp"
+    },
+    {
+      "id": "iKeyboardThrottleMode:Controllers",
+      "type": "dropdown",
+      "text": "Keyboard throttle mode",
+      "help": "Independent of controller mode. Accumulative mode retains throttle. Hold mode commands 100% while increase is held and 0% on release; decrease has no effect. This is throttle, not speed or gravity compensation. Hold mode starts with at least 50% until the first throttle input and for at least two seconds after FPV handoff; release then commands 0%.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "Accumulative (legacy)",
+          "Hold: 100% / release: 0%"
+        ]
+      },
+      "fpvTextKey": "mcm.keyThrottle",
+      "fpvHelpKey": "mcm.keyThrottleHelp",
+      "fpvOptionKeys": {
+        "0": "mcm.accumulative",
+        "1": "mcm.hold"
+      }
+    },
+    {
+      "type": "section",
+      "text": "Controller axes",
+      "fpvTextKey": "mcm.axes"
+    },
+    {
+      "id": "iThrottleAxis:Controllers",
+      "type": "dropdown",
+      "text": "Throttle axis",
+      "help": "Mode 2: left stick vertical axis, Y on Xbox. Select the actual throttle channel for an FPV transmitter. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "X",
+          "Y",
+          "Z",
+          "Rx",
+          "Ry",
+          "Rz",
+          "Slider 0",
+          "Slider 1"
+        ]
+      },
+      "fpvTextKey": "mcm.throttleAxis",
+      "fpvHelpKey": "mcm.throttleAxisHelp"
+    },
+    {
+      "id": "bInvertThrottle:Controllers",
+      "type": "switcher",
+      "text": "Invert throttle",
+      "help": "Reverse the throttle axis. Check direction and minimum-throttle position before flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertThrottle",
+      "fpvHelpKey": "mcm.invertHelp"
+    },
+    {
+      "id": "iYawAxis:Controllers",
+      "type": "dropdown",
+      "text": "Yaw axis",
+      "help": "Mode 2: left stick horizontal axis, X on Xbox. Assign the corresponding channel on a USB transmitter.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "X",
+          "Y",
+          "Z",
+          "Rx",
+          "Ry",
+          "Rz",
+          "Slider 0",
+          "Slider 1"
+        ]
+      },
+      "fpvTextKey": "mcm.yawAxis",
+      "fpvHelpKey": "mcm.yawAxisHelp"
+    },
+    {
+      "id": "bInvertYaw:Controllers",
+      "type": "switcher",
+      "text": "Invert yaw",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertYaw"
+    },
+    {
+      "id": "iRollAxis:Controllers",
+      "type": "dropdown",
+      "text": "Roll axis",
+      "help": "Mode 2: right stick horizontal axis, Rx on Xbox. Assign the corresponding channel on a USB transmitter.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "X",
+          "Y",
+          "Z",
+          "Rx",
+          "Ry",
+          "Rz",
+          "Slider 0",
+          "Slider 1"
+        ]
+      },
+      "fpvTextKey": "mcm.rollAxis",
+      "fpvHelpKey": "mcm.rollAxisHelp"
+    },
+    {
+      "id": "bInvertRoll:Controllers",
+      "type": "switcher",
+      "text": "Invert roll",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertRoll"
+    },
+    {
+      "id": "iPitchAxis:Controllers",
+      "type": "dropdown",
+      "text": "Pitch axis",
+      "help": "Mode 2: right stick vertical axis, Ry on Xbox. Assign the corresponding channel on a USB transmitter.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "X",
+          "Y",
+          "Z",
+          "Rx",
+          "Ry",
+          "Rz",
+          "Slider 0",
+          "Slider 1"
+        ]
+      },
+      "fpvTextKey": "mcm.pitchAxis",
+      "fpvHelpKey": "mcm.pitchAxisHelp"
+    },
+    {
+      "id": "bInvertPitch:Controllers",
+      "type": "switcher",
+      "text": "Invert pitch",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertPitch"
+    },
+    {
+      "id": "iThrottleMode:Controllers",
+      "type": "dropdown",
+      "text": "Controller throttle mode",
+      "help": "Independent of keyboard mode. Default full-range direct throttle: bottom 0%, centre 50%, top 100%. Centre-zero mode: centre and lower half 0%, upper half smoothly to 100%; centring returns to 0% without accumulation. Inversion and deadzone apply. Percentages are throttle commands, not speed. Centre-zero starts at least 50% until the first throttle input and for at least two seconds after FPV handoff; release then commands 0%.",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "options": [
+          "Accumulative (legacy)",
+          "Stick position — direct throttle",
+          "Centre 0%, up to 100%"
+        ]
+      },
+      "fpvTextKey": "mcm.padThrottle",
+      "fpvHelpKey": "mcm.padThrottleHelp",
+      "fpvOptionKeys": {
+        "0": "mcm.accumulative",
+        "1": "mcm.direct",
+        "2": "mcm.centerZero"
+      }
+    },
+    {
+      "id": "bRoundStickCompensation:Controllers",
+      "type": "switcher",
+      "text": "Gamepad round-stick compensation",
+      "help": "Expand the assigned throttle/yaw axis pair from a circle to a square. A full upper diagonal gives full throttle and yaw; partial travel stays proportional. Works with Xbox/XInput, DualShock and manual axis assignments, independently of throttle mode. Inversion and the existing deadzone still apply. Default off; leave off for raw FPV transmitter axes. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.roundStick",
+      "fpvHelpKey": "mcm.roundStickHelp"
+    },
+    {
+      "id": "fDeadZone:Controllers",
+      "type": "slider",
+      "text": "Stick deadzone, %",
+      "help": "Ignore small movements near centre. Default 5%. Range 0–30%; values are percentages. Applies to the next flight.",
+      "valueOptions": {
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "sourceType": "ModSettingFloat"
+      },
+      "fpvTextKey": "mcm.deadzone",
+      "fpvHelpKey": "mcm.deadzoneHelp"
+    },
+    {
+      "type": "section",
+      "text": "Controller sensitivity",
+      "fpvTextKey": "mcm.padSensitivity"
+    },
+    {
+      "id": "fYawRate:Controllers",
+      "type": "slider",
+      "text": "Controller yaw, %",
+      "help": "Yaw axis response multiplier. Default 100%; applies to the next flight.",
+      "valueOptions": {
+        "min": 10,
+        "max": 300,
+        "step": 5,
+        "sourceType": "ModSettingFloat"
+      },
+      "fpvTextKey": "mcm.padYaw",
+      "fpvHelpKey": "mcm.padYawHelp"
+    },
+    {
+      "id": "fRollRate:Controllers",
+      "type": "slider",
+      "text": "Controller roll, %",
+      "help": "Roll axis response multiplier. Default 100%; applies to the next flight.",
+      "valueOptions": {
+        "min": 10,
+        "max": 300,
+        "step": 5,
+        "sourceType": "ModSettingFloat"
+      },
+      "fpvTextKey": "mcm.padRoll",
+      "fpvHelpKey": "mcm.padRollHelp"
+    },
+    {
+      "id": "fPitchRate:Controllers",
+      "type": "slider",
+      "text": "Controller pitch, %",
+      "help": "Pitch axis response multiplier. Default 100%; applies to the next flight.",
+      "valueOptions": {
+        "min": 10,
+        "max": 300,
+        "step": 5,
+        "sourceType": "ModSettingFloat"
+      },
+      "fpvTextKey": "mcm.padPitch",
+      "fpvHelpKey": "mcm.padPitchHelp"
+    },
+    {
+      "type": "section",
+      "text": "Keyboard and mouse",
+      "fpvTextKey": "mcm.keySensitivity"
+    },
+    {
+      "id": "fYawSensitivity:Controls",
+      "type": "slider",
+      "text": "A/D yaw, %",
+      "help": "Left/right turn speed. Default 55%, 45% lower than before; 100% restores the previous speed. Saved and applied without restarting flight.",
+      "valueOptions": {
+        "min": 10,
+        "max": 200,
+        "step": 5,
+        "sourceType": "ModSettingFloat"
+      },
+      "fpvTextKey": "mcm.keyYaw",
+      "fpvHelpKey": "mcm.keyYawHelp"
+    },
+    {
+      "id": "fMouseSensitivity:Controls",
+      "type": "slider",
+      "text": "Mouse sensitivity, %",
+      "help": "Roll and pitch sensitivity. 100% retains the previous mouse controls. Saved and applied without restarting flight.",
+      "valueOptions": {
+        "min": 10,
+        "max": 300,
+        "step": 5,
+        "sourceType": "ModSettingFloat"
+      },
+      "fpvTextKey": "mcm.mouse",
+      "fpvHelpKey": "mcm.mouseHelp"
+    },
+    {
+      "id": "bInvertKeyboardThrottle:Controllers",
+      "type": "switcher",
+      "text": "Invert keyboard throttle",
+      "help": "Swap the assigned increase/decrease throttle buttons. In hold mode the decrease binding supplies full throttle while held. Startup protection still applies. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertKeyboardThrottle",
+      "fpvHelpKey": "mcm.invertKeyboardThrottleHelp"
+    },
+    {
+      "id": "bInvertKeyboardYaw:Controllers",
+      "type": "switcher",
+      "text": "Invert keyboard yaw",
+      "help": "Reverse the turn direction of the assigned left/right yaw buttons. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertKeyboardYaw",
+      "fpvHelpKey": "mcm.invertKeyboardYawHelp"
+    },
+    {
+      "id": "bInvertMouseRoll:Controllers",
+      "type": "switcher",
+      "text": "Invert mouse roll (horizontal)",
+      "help": "Reverse drone roll controlled by horizontal mouse movement. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertMouseRoll",
+      "fpvHelpKey": "mcm.invertMouseRollHelp"
+    },
+    {
+      "id": "bInvertMousePitch:Controllers",
+      "type": "switcher",
+      "text": "Invert mouse pitch (vertical)",
+      "help": "Reverse drone pitch controlled by vertical mouse movement. Applies to the next flight.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "fpvTextKey": "mcm.invertMousePitch",
+      "fpvHelpKey": "mcm.invertMousePitchHelp"
+    },
+    {
+      "id": "CancelFlight",
+      "type": "button",
+      "text": "Cancel flight",
+      "help": "End the flight and restore the player camera and controls.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "AbortFlight"
+      },
+      "fpvTextKey": "action.cancel",
+      "fpvHelpKey": "mcm.cancelHelp"
+    },
+    {
+      "type": "section",
+      "text": "Diagnostics",
+      "fpvTextKey": "mcm.diagnostics"
+    },
+    {
+      "id": "FPVDiagCheck",
+      "type": "button",
+      "text": "Check mod",
+      "help": "Check the current installation and save a detailed report. No drone launch is needed.",
+      "action": {
+        "type": "CallExternalFunction",
+        "plugin": "FPVDroneDiagnostics",
+        "function": "Check"
+      },
+      "fpvTextKey": "mcm.check",
+      "fpvHelpKey": "mcm.checkHelp"
+    },
+    {
+      "id": "FPVDiagSummary",
+      "type": "text",
+      "text": "Press Check mod. If no result appears, check FPVDroneDiagnostics.dll and f4se.log.",
+      "fpvTextKey": "mcm.checkPrompt"
+    },
+    {
+      "id": "FPVDiagGameVersion",
+      "type": "text",
+      "text": "Fallout 4 · requires 1.10.163",
+      "fpvTextKey": "mcm.gameVersion"
+    },
+    {
+      "id": "FPVDiagF4SEVersion",
+      "type": "text",
+      "text": "F4SE · requires 0.6.23",
+      "fpvTextKey": "mcm.f4seVersion"
+    },
+    {
+      "id": "FPVDiagPapyrusVersion",
+      "type": "text",
+      "text": "Garden of Eden Papyrus Script Extender · requires 23.4+",
+      "fpvTextKey": "mcm.gardenVersion"
+    },
+    {
+      "id": "FPVDiagReport",
+      "type": "text",
+      "text": "Report saved to Data/F4SE/FPVDrone.diagnostics.txt. With MO2, check Overwrite.",
+      "fpvTextKey": "mcm.reportHelp"
+    },
+    {
+      "id": "FPVDiagPrevious",
+      "type": "button",
+      "text": "Previous result",
+      "help": "Browse results of the current check.",
+      "action": {
+        "type": "CallExternalFunction",
+        "plugin": "FPVDroneDiagnostics",
+        "function": "Previous"
+      },
+      "fpvTextKey": "mcm.previous",
+      "fpvHelpKey": "mcm.browseHelp"
+    },
+    {
+      "id": "FPVDiagNext",
+      "type": "button",
+      "text": "Next result",
+      "help": "Browse results of the current check.",
+      "action": {
+        "type": "CallExternalFunction",
+        "plugin": "FPVDroneDiagnostics",
+        "function": "Next"
+      },
+      "fpvTextKey": "mcm.next",
+      "fpvHelpKey": "mcm.browseHelp"
+    },
+    {
+      "id": "FPVDiagPosition",
+      "type": "text",
+      "text": "Check result",
+      "fpvTextKey": "mcm.result"
+    },
+    {
+      "id": "FPVDiagStatus",
+      "type": "text",
+      "text": "Status",
+      "fpvTextKey": "mcm.status"
+    },
+    {
+      "id": "FPVDiagFile",
+      "type": "text",
+      "text": "File and path",
+      "fpvTextKey": "mcm.file"
+    },
+    {
+      "id": "FPVDiagFeature",
+      "type": "text",
+      "text": "Affected feature",
+      "fpvTextKey": "mcm.feature"
+    },
+    {
+      "id": "FPVDiagDetail",
+      "type": "text",
+      "text": "Details",
+      "fpvTextKey": "mcm.detail"
+    },
+    {
+      "id": "FPVDiagAction",
+      "type": "text",
+      "text": "How to fix",
+      "fpvTextKey": "mcm.action"
+    },
+    {
+      "id": "FPVDiagViewmodel",
+      "type": "text",
+      "text": "Optional FPV viewmodel",
+      "fpvTextKey": "mcm.viewmodel"
+    },
+    {
+      "type": "section",
+      "text": "Last launch attempt",
+      "fpvTextKey": "mcm.lastAttempt"
+    },
+    {
+      "id": "FPVDiagAttempt",
+      "type": "text",
+      "text": "Session, number and time",
+      "fpvTextKey": "mcm.session"
+    },
+    {
+      "id": "FPVDiagStage",
+      "type": "text",
+      "text": "Stage",
+      "fpvTextKey": "mcm.stage"
+    },
+    {
+      "id": "FPVDiagHand",
+      "type": "text",
+      "text": "Release model search · run a check after a launch attempt.",
+      "fpvTextKey": "mcm.handPrompt"
+    },
+    {
+      "id": "FPVDiagReason",
+      "type": "text",
+      "text": "Reason",
+      "fpvTextKey": "mcm.reason"
+    },
+    {
+      "type": "section",
+      "text": "Training drones",
+      "fpvTextKey": "mcm.training"
+    },
+    {
+      "id": "GiveTrainingDrones",
+      "type": "button",
+      "text": "Give 10 training drones",
+      "help": "Each press adds 10 expendable training FPV drones. Launch, controls and physics match the combat drone; detonation and crashes end the flight without explosion or damage. The item is consumed and is not returned.",
+      "action": {
+        "type": "CallFunction",
+        "form": "FPVDrone.esp|800",
+        "function": "FPVTransitionGiveTrainingDrones"
+      },
+      "fpvTextKey": "mcm.giveTraining",
+      "fpvHelpKey": "mcm.trainingHelp"
+    }
+  ],
+  "fpvDisplayNameKey": "mod.title"
+}

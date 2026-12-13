@@ -1,0 +1,2 @@
+# Manifests cover exact bytes. Disable platform-dependent EOL conversion.
+* -text

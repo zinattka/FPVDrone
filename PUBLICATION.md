@@ -1,49 +1,14 @@
-# Publishing FPV Drone
+# Verifying and packaging FPV Drone 0.1.53
 
-This directory, `Documents/FPVDrone-GitHub`, is the local checkout for
-[zinattka/FPVDrone](https://github.com/zinattka/FPVDrone).
-It replaces the earlier publication snapshot. Use this checkout for future
-repository updates; the existing GitHub repository and commit history are retained.
+Run these commands from the repository root with Python 3.12 and Node.js 24.
 
-The repository contains the core mod, available sources, build inputs, tests,
-licenses, CI and a separate optional experimental viewmodel under `Optional/Viewmodel`.
-The main README is English; Russian instructions are in `README_RU.md`.
-
-## Update the repository
-
-From this directory, review your changes, refresh checksums after intentional
-changes, and run the supplied checks before committing:
-
-```powershell
-python Tools/prepare_release.py --refresh-manifest --check
-git diff
-git add .
-git commit -m "Describe the update"
-git push origin main
-```
-
-Files are uploaded only when you push. GitHub Actions verifies manifests and
-shipped Papyrus bytecode and builds the controller bridge. Papyrus compilation
-with game tools and in-game validation remain local checks.
-
-## Prepare release assets
-
-For a separately verified release, generate deterministic archives with:
-
-```powershell
+```sh
+python Tools/prepare_release.py --check
 python Tools/prepare_release.py --output dist
 ```
 
-The output contains `FPVDrone-0.1.40.zip`, `FPVDrone-0.1.40-source.zip`,
-`FPVDrone-Viewmodel-0.1.40-experimental.zip` and `SHA256SUMS`.
-Use a new output directory if an earlier export already exists. The packager
-refuses to overwrite an existing prepared repository. See `BUILDING.md`.
+The check compares the entire Data directory with FILE_MANIFEST.sha256, checks MCM strings and settings, and round-trips the five shipped Papyrus files through the PEX reader. It does not launch Fallout 4. The Windows controller build and the older Papyrus scenarios in CI cover only the archived 0.1.40 project.
 
-The core ZIP is the installable mod. The viewmodel is a separate experimental
-add-on; runtime 4 rendering has not yet been confirmed in-game. Creating or
-updating the repository does not automatically publish a GitHub Release.
+The packaging command writes FPVDrone-0.1.53.zip and SHA256SUMS to a new directory. Paths inside the ZIP are relative to Data. The packager reopens the ZIP and checks every entry against the manifest. Only the files in Data belong in the installable package.
 
-Local build caches, logs, saves, toolchains, game SDK binaries and personal MCM
-settings are excluded. Code: MIT, FPV Drone contributors. Model and texture
-adaptations: Kvasovich, CC BY 4.0. Preserve `LICENSE`, `ASSET_LICENSE.md` and
-`CREDITS.md` when distributing the mod.
+For a new version, review the distribution and its licenses before replacing Data. Update the version, documentation and file hashes together. Keep local settings, reports, MO2 metadata, backups and build directories out of Data. Publish the checked ZIP and SHA256SUMS from the same commit as the release tag.

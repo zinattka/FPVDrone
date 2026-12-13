@@ -32,4 +32,4 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: Attach FPVDrone.launch.ini and FPVDroneNative/Controller logs from the failed attempt; include the mod list if relevant.
+      description: Run MCM → FPV Drone → Diagnostics. Attach the relevant lines from FPVDrone.diagnostics.txt after removing private paths.

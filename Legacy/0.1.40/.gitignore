@@ -1,0 +1,15 @@
+/_build/
+/_analysis/
+/dist/
+**/__pycache__/
+*.py[cod]
+*.log
+*.dmp
+*.fos
+*.f4se
+*.bak
+/.vs/
+/.idea/
+/MCM/Settings/
+/F4SE/FPVDrone*.ini*
+/F4SE/Plugins/*.log

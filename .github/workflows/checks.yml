@@ -18,10 +18,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Verify manifests and execute shipped Papyrus bytecode fixtures
-        run: python Tools/prepare_release.py --check
+      - name: Verify release files, MCM settings and Papyrus bytecode
+        run: python Tools/prepare_release.py --output dist
+      - name: Run legacy 0.1.40 fixtures
+        run: python Legacy/0.1.40/Tools/prepare_release.py --check
 
-  controller-build:
+  legacy-controller-build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v6
@@ -38,4 +40,4 @@ jobs:
           Expand-Archive -LiteralPath _build/zig.zip -DestinationPath _build/toolchain
       - name: Compile bridge and run native probes without executing game code
         shell: pwsh
-        run: ./Tools/build_controllers.ps1 -ZigPath ./_build/toolchain/zig-windows-x86_64-0.13.0/zig.exe
+        run: ./Legacy/0.1.40/Tools/build_controllers.ps1 -ZigPath ./_build/toolchain/zig-windows-x86_64-0.13.0/zig.exe

@@ -1,0 +1,460 @@
+action.cancel	Cancel flight
+action.detonate	Detonate
+action.throttleDown	Decrease throttle
+action.throttleUp	Increase throttle
+action.yawLeft	Yaw left
+action.yawRight	Yaw right
+binding.cancelled	Capture cancelled. Previous binding retained.
+binding.cleared	Binding cleared. Applies to the next flight.
+binding.disconnected	Controller disconnected. Binding retained.
+binding.failed	Could not save the binding. Try again.
+binding.finishFlight	End the flight and check the input module is loaded.
+binding.next	. Next flight.
+binding.release	Release all buttons, then press the desired input. Esc cancels; Delete clears.
+binding.saved	Saved: 
+binding.select	Select an action first.
+binding.unassigned	Unassigned
+binding.unchanged	Capture ended without changing the binding.
+binding.updating	Updating…
+bridge.deferred	Controller hooks deferred: native flight already active
+bridge.entries	Native physics/collision/camera entry differs; hooks disabled
+bridge.hash	Unsupported FPVDroneNative hash; keyboard only
+bridge.image	Invalid native PE image; keyboard only
+bridge.ready	Ready
+bridge.transaction	Unable to prepare complete launch hook transaction
+bridge.waiting	Waiting for save load or new game; controller initialization deferred
+bridge.worker	Controller worker could not start; restart game
+device.axesNext	. Selection and axes apply to the next launch.
+device.connected	Controllers connected: 
+device.controllerPriority	. Controller priority; keyboard and mouse if unavailable.
+device.current	. Current: 
+device.disconnectedPrefix	Disconnected: 
+device.keyboard	Keyboard and mouse
+device.keyboardPriority	. Keyboard and mouse priority retained.
+device.moduleMissing	Controller module not loaded. Restart through F4SE.
+device.nextLaunch	. Applies to the next launch.
+device.openMenu	Open the menu to refresh devices
+device.prioritySaved	Priority saved. Applies to the next launch; devices are selected automatically.
+device.refreshing	Device list updating. Press Refresh again.
+device.selected	Selected: 
+device.selectedDisconnected	Selected controller disconnected. Reconnect it or select another device.
+device.unavailable	Controllers unavailable: 
+error.battery	battery depleted
+error.beforeHandoff	launch transition: interrupted before camera handoff
+error.cameraBackup	camera backup failed
+error.cameraFrame	native camera frame callback timed out
+error.console	Console did not close after TC
+error.controls	native control settings rejected
+error.creation	drone creation failed
+error.dependencies	dependencies unavailable
+error.disableCollision	cannot disable drone collision
+error.drone3d	drone 3D did not load
+error.firstPerson	launch transition: first-person animation unavailable
+error.hold	pilot hold request rejected
+error.hoverDied	launch hover: operator died before transition
+error.hoverMovement	launch hover: visual movement did not finish
+error.hoverPoint	launch hover: world point lost before native start
+error.hoverVisual	launch hover: visual could not be created or loaded
+error.idle	launch transition: vanilla pipboyOpen idle missing
+error.inputCancel	cancelled by native input
+error.inputLayer	input layer creation failed
+error.interaction	active interaction opened during launch
+error.listener	launch transition: pipboy animation listener unavailable
+error.nativeStart	native flight start rejected
+error.operatorDied	launch transition: operator died
+error.pipboyRejected	launch transition: pipboyOpen rejected
+error.pipboyTimeout	launch transition: pipboy opening timed out
+error.player	player reference unavailable
+error.poseBody	operator pose: player body unavailable
+error.poseIdle	operator pose: private Pip-Boy idle missing; update FPVDrone.esp
+error.posePlayer	operator pose: player reference unavailable
+error.poseRejected	operator pose: Pip-Boy idle rejected
+error.poseRuntime	operator pose: continuous pose runtime unavailable; restart through F4SE
+error.projection	launch camera: release projection unavailable; see LaunchHand log
+error.properties	missing plugin properties
+error.range	signal lost or range exceeded
+error.seatedCamera	seated flight camera request rejected
+error.signal	signal lost
+error.throwToken	weapon throw token invalidated
+error.transitionInput	launch transition: input layer unavailable
+error.zoom	could not capture camera zoom
+feature.localization	Localization and Unicode font
+feature.restoreLocalization	Restore the complete multilingual FPV Drone package and restart F4SE.
+hud.acro	Acro
+hud.altitude	ALT
+hud.armed	ARMED
+hud.auto	auto
+hud.battery	BAT
+hud.boundary	loaded-area boundary (waiting; no detonation)
+hud.disarmed	DISARMED
+hud.distanceValue	DIST %s / %s m
+hud.geometry	invalid geometry (flight cancelled)
+hud.hover	HOVER
+hud.hoverValue	HOVER %s%%
+hud.lowBattery	LOW BATTERY
+hud.noSignal	NO SIGNAL
+hud.signal	SIG
+hud.signalValue	SIG %s%%
+hud.speed	SPD
+hud.throttle	THR
+item.controller	FPV Drone Controller
+item.reactions	FPV Drone Reactions
+item.training	Training FPV drone
+layout.applied	Applied layout 
+layout.ds4	DualShock 4: roll Z, pitch Rz
+layout.manual	Manual layout: uses the axes below. Next flight.
+layout.manualRequired	Assign this transmitter's axes manually. Automatic layouts support only Xbox and DualShock 4.
+layout.manualRetained	Existing manual layout retained. Automatic layout can be enabled separately.
+layout.saved	Manual mappings saved. Applies to the next launch.
+layout.selectAuto	Select automatic layout first. Manual mappings retained.
+layout.selectDevice	Refresh the list and select a connected device first.
+layout.throttleRetained	. Throttle mode retained. Next flight.
+layout.xbox	Xbox: roll Rx, pitch Ry
+mcm.accumulative	Accumulative (legacy)
+mcm.action	How to fix
+mcm.applyHelp	Reapply automatic axes and inversion for the selected gamepad. Manual mappings are retained. For FPV transmitters, select manual mode and assign channels yourself; calibrate in Windows if needed.
+mcm.applyLayout	Apply axis layout
+mcm.autoController	Controller (automatic)
+mcm.autoLayout	Automatic (Xbox / DualShock 4)
+mcm.axes	Controller axes
+mcm.bindInstructions	Select an action, release all buttons, then press the desired input. Esc cancels capture; Delete clears the binding. You can also use the buttons below. Bindings are saved and apply to the next flight. Launch still uses the game's grenade control.
+mcm.bindKeyHelp	Press to capture a keyboard key or mouse button.
+mcm.bindPadHelp	Press to capture a button on the preferred connected XInput/DirectInput controller. Configure analog axes separately.
+mcm.browseHelp	Browse results of the current check.
+mcm.cancelCapture	Cancel capture
+mcm.cancelCaptureHelp	Cancel capture and keep the previous binding. Esc also cancels capture.
+mcm.cancelHelp	End the flight and restore the player camera and controls.
+mcm.capture	Binding capture
+mcm.centerZero	Centre 0%, up to 100%
+mcm.check	Check mod
+mcm.checkHelp	Check the current installation and save a detailed report. No drone launch is needed.
+mcm.checkPrompt	Press Check mod. If no result appears, check FPVDroneDiagnostics.dll and f4se.log.
+mcm.clear	Clear selected binding
+mcm.clearHelp	Clear the last selected action's binding. Other bindings are retained.
+mcm.controls	Drone controls
+mcm.deadzone	Stick deadzone, %
+mcm.deadzoneHelp	Ignore small movements near centre. Default 5%. Range 0–30%; values are percentages. Applies to the next flight.
+mcm.detail	Details
+mcm.deviceSection	Flight input device
+mcm.deviceStatus	Device status
+mcm.diagnostics	Diagnostics
+mcm.direct	Stick position — direct throttle
+mcm.f4seVersion	F4SE · requires 0.6.23
+mcm.feature	Affected feature
+mcm.file	File and path
+mcm.gameVersion	Fallout 4 · requires 1.10.163
+mcm.gardenVersion	Garden of Eden Papyrus Script Extender · requires 23.4+
+mcm.giveTraining	Give 10 training drones
+mcm.handPrompt	Release model search · run a check after a launch attempt.
+mcm.hold	Hold: 100% / release: 0%
+mcm.invertHelp	Reverse the throttle axis. Check direction and minimum-throttle position before flight.
+mcm.invertPitch	Invert pitch
+mcm.invertRoll	Invert roll
+mcm.invertThrottle	Invert throttle
+mcm.invertYaw	Invert yaw
+mcm.keySection	Press to bind — keyboard and mouse
+mcm.keySensitivity	Keyboard and mouse
+mcm.keyThrottle	Keyboard throttle mode
+mcm.keyThrottleHelp	Independent of controller mode. Accumulative mode retains throttle. Hold mode commands 100% while increase is held and 0% on release; decrease has no effect. This is throttle, not speed or gravity compensation. Hold mode starts with at least 50% until the first throttle input and for at least two seconds after FPV handoff; release then commands 0%.
+mcm.keyYaw	A/D yaw, %
+mcm.keyYawHelp	Left/right turn speed. Default 55%, 45% lower than before; 100% restores the previous speed. Saved and applied without restarting flight.
+mcm.lastAttempt	Last launch attempt
+mcm.layout	Axis layout
+mcm.layoutHelp	Automatic mode assigns axes and inversion for Xbox/XInput or DualShock 4. DualShock 4 uses Z/Rz for the right stick and Rx/Ry for triggers. The axes below show the actual mapping. Use manual mode for USB FPV transmitters or custom mappings. Detonate and cancel bindings are saved separately. Applies to the next flight.
+mcm.manualLayout	Manual (FPV / other devices)
+mcm.mode2	Mode 2: left stick controls throttle/yaw; right stick controls roll/pitch. Xbox: X/Y and Rx/Ry; DualShock 4: X/Y and Z/Rz. USB FPV channel order varies: use manual layout. The rest of the game can stay on keyboard and mouse.
+mcm.mouse	Mouse sensitivity, %
+mcm.mouseHelp	Roll and pitch sensitivity. 100% retains the previous mouse controls. Saved and applied without restarting flight.
+mcm.next	Next result
+mcm.padPitch	Controller pitch, %
+mcm.padPitchHelp	Pitch axis response multiplier. Default 100%; applies to the next flight.
+mcm.padRoll	Controller roll, %
+mcm.padRollHelp	Roll axis response multiplier. Default 100%; applies to the next flight.
+mcm.padSection	Press to bind — gamepad / FPV transmitter
+mcm.padSensitivity	Controller sensitivity
+mcm.padThrottle	Controller throttle mode
+mcm.padThrottleHelp	Independent of keyboard mode. Default full-range direct throttle: bottom 0%, centre 50%, top 100%. Centre-zero mode: centre and lower half 0%, upper half smoothly to 100%; centring returns to 0% without accumulation. Inversion and deadzone apply. Percentages are throttle commands, not speed. Centre-zero starts at least 50% until the first throttle input and for at least two seconds after FPV handoff; release then commands 0%.
+mcm.padYaw	Controller yaw, %
+mcm.padYawHelp	Yaw axis response multiplier. Default 100%; applies to the next flight.
+mcm.pitchAxis	Pitch axis
+mcm.pitchAxisHelp	Mode 2: right stick vertical axis, Ry on Xbox. Assign the corresponding channel on a USB transmitter.
+mcm.preferred	Preferred device
+mcm.preferredHelp	Controller priority uses this connected device first, then another detected controller. If no controller is available, keyboard and mouse are used. Selecting keyboard here saves keyboard priority; selecting a controller enables controller priority. Applies to the next flight. F10 cancels in an emergency.
+mcm.previous	Previous result
+mcm.priority	Input priority
+mcm.priorityHelp	Saved between sessions. A connected controller has priority by default; otherwise keyboard and mouse are used. Keyboard priority keeps them active with a controller connected. Applies to the next flight.
+mcm.reason	Reason
+mcm.refresh	Refresh devices
+mcm.refreshHelp	Refresh after connecting or disconnecting a gamepad or USB transmitter. Keyboard and mouse are always available.
+mcm.reportHelp	Report saved to Data/F4SE/FPVDrone.diagnostics.txt. With MO2, check Overwrite.
+mcm.result	Check result
+mcm.rollAxis	Roll axis
+mcm.rollAxisHelp	Mode 2: right stick horizontal axis, Rx on Xbox. Assign the corresponding channel on a USB transmitter.
+mcm.roundStick	Gamepad round-stick compensation
+mcm.roundStickHelp	Expand the assigned throttle/yaw axis pair from a circle to a square. A full upper diagonal gives full throttle and yaw; partial travel stays proportional. Works with Xbox/XInput, DualShock and manual axis assignments, independently of throttle mode. Inversion and the existing deadzone still apply. Default off; leave off for raw FPV transmitter axes. Applies to the next flight.
+mcm.session	Session, number and time
+mcm.stage	Stage
+mcm.status	Status
+mcm.throttleAxis	Throttle axis
+mcm.throttleAxisHelp	Mode 2: left stick vertical axis, Y on Xbox. Select the actual throttle channel for an FPV transmitter. Applies to the next flight.
+mcm.training	Training drones
+mcm.trainingHelp	Each press adds 10 expendable training FPV drones. Launch, controls and physics match the combat drone; detonation and crashes end the flight without explosion or damage. The item is consumed and is not returned.
+mcm.version	0.1.53 · Check your installation under Diagnostics.
+mcm.viewmodel	Optional FPV viewmodel
+mcm.yawAxis	Yaw axis
+mcm.yawAxisHelp	Mode 2: left stick horizontal axis, X on Xbox. Assign the corresponding channel on a USB transmitter.
+mod.title	FPV Drone
+native.0	Resource loader is not ready yet.
+native.1	BSResourceNiBinaryStream ABI check failed. Archives not checked.
+native.10	Enable FPVDrone.esp in the active MO2 profile's Plugins tab and restart. If enabled, check its masters.
+native.100	Startup check
+native.101	MCM check
+native.102	Problems: %u. Pending: %u. Total: %u.
+native.103	Result %u of %u
+native.104	Report not saved. Error %lu. Check write access. %s
+native.105	Report: %s
+native.106	OK
+native.107	File missing
+native.108	Incompatible version
+native.109	File present, DLL not loaded by F4SE
+native.11	File matches release. Loaded ESP/ESL list is not ready or unavailable.
+native.110	DLL in memory, not registered with F4SE
+native.111	Loaded, initialization incomplete
+native.112	Check not available yet
+native.113	Content differs from release
+native.114	Could not read file
+native.115	Optional component missing
+native.116	Unknown
+native.117	BA2 (archive name unidentified)
+native.118	BSResource (source unidentified)
+native.119	Unassigned
+native.12	Finish loading the game and check again.
+native.120	Left stick press
+native.121	Right stick press
+native.122	D-pad up
+native.123	D-pad down
+native.124	D-pad left
+native.125	D-pad right
+native.126	Square
+native.127	Cross
+native.128	Circle
+native.129	Triangle
+native.13	Papyrus and FPV transition
+native.130	Touchpad
+native.131	Button %d (DirectInput)
+native.132	Left mouse button
+native.133	Right mouse button
+native.134	Middle mouse button
+native.135	Mouse side button 1
+native.136	Mouse side button 2
+native.137	Mute
+native.138	Volume down
+native.139	Volume up
+native.14	Install Garden of Eden 23.4+ for Fallout 4 1.10.163 with its scripts.
+native.140	Next track
+native.141	Previous track
+native.142	Stop playback
+native.143	Play / pause
+native.144	Browser: back
+native.145	Browser: forward
+native.146	Browser: refresh
+native.147	Browser: home
+native.148	Additional key
+native.149	Geometry and rotor blades
+native.15	Settings and diagnostics menu
+native.150	Rotor textures
+native.151	Flight HUD
+native.152	MCM settings and diagnostics
+native.153	Camera and flight state
+native.154	Drone model in hand
+native.155	Poses, animations and launch
+native.156	Papyrus, item and recipe
+native.157	Model materials
+native.158	Motor sound
+native.16	Install MCM 1.39 for Fallout 4 1.10.163 with Interface\\MCM.swf.
+native.17	Flight, camera and HUD
+native.18	Restore the original FPVDroneNative.dll from the complete release.
+native.19	Detonation from received damage
+native.2	%s, code %u
+native.20	Restore FPVDroneDamage.dll from this release and restart F4SE.
+native.21	Held drone and visual release
+native.22	Restore LaunchHand 17 from this release and restart F4SE.
+native.23	Controllers and startup throttle
+native.24	Restore controller 141 from the complete release and restart F4SE.
+native.25	Operator Pip-Boy pose
+native.26	Restore OperatorPose 2 from the complete release and restart F4SE.
+native.27	Optional FPV viewmodel
+native.28	Install compatible DLL and drone_fpv.nif together, or disable the add-on.
+native.29	Mod check
+native.3	%s. %llu bytes. SHA-256 %s
+native.30	Restore diagnostics DLL and config.json from the same release.
+native.31	File %s. DLL %s. F4SE %s. Version 0x%08X, requires %s0x%08X.
+native.32	visible
+native.33	not opened
+native.34	in memory
+native.35	not loaded
+native.36	registered
+native.37	not registered
+native.38	at least 
+native.39	 SHA-256 of visible copy %s differs from release %s.
+native.4	Enable the complete release in the active MO2 profile and check this path in Data.
+native.40	Find this DLL's loading entry in f4se.log. Fix the reported cause and launch F4SE through the active MO2 profile.
+native.41	F4SE registered DLL 17. Hooks %s. Visual module %s. WorkerReady=%s.
+native.42	active
+native.43	inactive
+native.44	available
+native.45	unavailable
+native.46	unknown
+native.47	 DLL content differs from release.
+native.48	 Check %s. Owner %s.
+native.49	export FPVDroneLaunchHand_GetRuntimeState
+native.5	Check this path's provider in MO2 Data. Restore the file from this release or fix overwrite order.
+native.50	unidentified
+native.51	Visual release hook
+native.52	Check this DLL's compatibility with LaunchHand. Update the conflicting mod or disable it in a test MO2 profile.
+native.53	Open the adjacent result for the DLL that owns the hook.
+native.54	Find this check in FPVDroneLaunchHand.log. Verify 1.10.163 and F4SE plugins modifying that location.
+native.55	Fallout 4 · %s · requires 1.10.163
+native.56	Current version %s. Requires 1.10.163.
+native.57	Game engine
+native.58	Install supported Fallout 4 1.10.163 and F4SE 0.6.23.
+native.59	F4SE · %s · requires 0.6.23
+native.6	Check file access and reinstall it. For BA2, check archive loading and integrity.
+native.60	Running F4SE version %s. Requires 0.6.23.
+native.61	DLL and menu loading
+native.62	Install F4SE 0.6.23 for 1.10.163 and launch f4se_loader.exe through MO2.
+native.63	Garden of Eden Papyrus Script Extender · %s · requires 23.4+
+native.64	DLL registered. F4SE Scaleform interface or GFx signature check failed. Startup report available.
+native.65	DLL 128 registered. Flight module engine signature check failed.
+native.66	Check engine byte/vtable checks in FPVDroneNative.log and compatibility of other F4SE hooks.
+native.67	Health handler not installed. Check FPVDroneDamage.log and damage-hook compatibility.
+native.68	DLL 141 registered. Bridge.Ready=%s. %s
+native.69	hkbClipGenerator.Update check. Slot owner %s.
+native.7	Load a save and check again.
+native.70	DLL 13 registered. FPVDroneNative+12DA0 frame-hook check failed.
+native.71	FPV viewmodel: %s. Model: %s.
+native.72	waiting for load
+native.73	missing
+native.74	unreadable
+native.75	different copy
+native.76	available
+native.77	No reason recorded.
+native.78	%s: skeleton=%u, slots checked=%u, items=%u, identity rejected=%u, no 3D=%u, wrong parent=%u, found=%u
+native.79	Item %08X. Form registry=%u. %s. %s. Attachments=%u, identified=%u. Start events=%u, release=%u.
+native.8	Check Fallout4.exe version and resource-loader hooks.
+native.80	No confirmed launch record in the current session.
+native.81	No model-search data for the current attempt.
+native.82	Failure stage not recorded.
+native.83	Attempt registered. Exact stage not recorded.
+native.84	No failure recorded for this attempt.
+native.85	Launch preparation
+native.86	Flight finished
+native.87	Searching for attached drone model. Module active, model not obtained.
+native.88	Attempt %u:%u, %.2f s since game start, load %u, session %s
+native.9	File visible in Data but absent from loaded ESP/ESL list.
+native.95	MCM interface
+native.96	MCM settings
+native.97	F4SE Papyrus functions
+native.98	FPV transition and parameters
+native.99	Launch and physics
+notice.abortReason	FPV: launch or flight interrupted: %s
+notice.aborted	FPV: launch or flight interrupted: 
+notice.backupActivate	FPV Drone: cannot activate camera recovery backup.
+notice.backupCreate	FPV Drone: cannot create camera recovery backup.
+notice.backupIncomplete	FPV Drone: incomplete camera recovery backup; launch cancelled.
+notice.backupInvalid	FPV Drone: invalid camera recovery backup; launch cancelled.
+notice.backupWrite	FPV Drone: cannot write camera recovery backup.
+notice.battery	FPV Drone: battery depleted.
+notice.camera	FPV Drone: camera interrupted.
+notice.cameraTimeout	FPV: drone camera did not respond. Launch cancelled.
+notice.cancel	; cancel: 
+notice.cancelled	FPV: launch cancelled before the drone camera became active.
+notice.controller	FPV: controller · detonate/cancel bindings in MCM · F10 cancel
+notice.craft	FPV Drone: craft at a chemistry station, equip in Weapons, then use the grenade throw control.
+notice.create	FPV Drone: could not create the drone.
+notice.detonate	; detonate: 
+notice.detonated	FPV Drone: detonated.
+notice.disabled	FPV Drone disabled. Save now before uninstalling.
+notice.f4se	FPV Drone requires launching Fallout 4 through F4SE.
+notice.flightBindings	FPV: throttle %s/%s; detonate: %s; cancel: %s
+notice.gardenScripts	FPV Drone requires Garden of Eden Papyrus Script Extender (including its Scripts folder).
+notice.gardenVersion	FPV Drone requires Garden of Eden Papyrus Script Extender 23.4 or newer.
+notice.handoff	FPV: could not hand control to the drone.
+notice.hotkeys	FPV Drone: choose two different Windows virtual-key codes (1-255).
+notice.inputUpdated	FPV Drone 0.1.52: input updated. Equip FPV Drone and use the grenade control. F10 cancel.
+notice.keyboard	FPV: W/S throttle · A/D yaw · mouse roll/pitch · LMB detonate · F10 cancel
+notice.model	FPV Drone: model did not load.
+notice.nativeVersion	FPV Drone requires FPVDroneNative 0.1.28 or newer for Fallout 4 1.10.163. Restart the game through MO2/F4SE and enable the complete mod.
+notice.physics	FPV Drone: cannot initialize flight physics.
+notice.properties	FPV Drone: plugin properties are missing. Check FPVDrone.esp.
+notice.reserved	FPV Drone: W/S throttle and A/D yaw are reserved for flight.
+notice.restoreFailed	FPV Drone: cannot finish camera recovery; launch cancelled.
+notice.signalLost	FPV Drone: signal lost.
+notice.throttle	FPV: throttle 
+notice.trainingAdded	FPV: added 10 training drones
+notice.trainingMissing	FPV: training item unavailable; update FPVDrone.esp
+notice.welcome	FPV Drone 0.1.52: craft, equip and throw as a grenade. F10 cancel.
+quiet.animation	FPV Drone: A required launch animation is missing or failed. Run MCM diagnostics.
+quiet.backup	FPV Drone: Camera settings could not be saved or restored. Run MCM diagnostics.
+quiet.camera	FPV Drone: The FPV camera could not be activated or stopped responding. Run MCM diagnostics.
+quiet.component	FPV Drone: A required component is missing or incompatible. Run MCM diagnostics.
+quiet.control	FPV Drone: Drone control failed to initialize or stopped responding. Run MCM diagnostics.
+quiet.f4se	FPV Drone: F4SE is unavailable. Start the game through F4SE. Run MCM diagnostics.
+quiet.garden	FPV Drone: Garden of Eden 23.4 or newer and its scripts are required. Run MCM diagnostics.
+quiet.internal	FPV Drone: An internal error prevented launch or flight. Run MCM diagnostics.
+quiet.model	FPV Drone: The drone model could not be prepared or loaded. Run MCM diagnostics.
+quiet.native	FPV Drone: The native flight module is missing or incompatible. Run MCM diagnostics.
+quiet.properties	FPV Drone: Required drone records are missing from FPVDrone.esp. Run MCM diagnostics.
+quiet.reference	FPV Drone: The player or drone object is unavailable. Run MCM diagnostics.
+quiet.throwPayment	Drone launch stopped: item consumption could not be confirmed. Controls restored. Try again.
+quiet.throwTimeout	Drone launch stopped: the throw did not finish in time. Controls restored. Try again.
+reason.actor	begin rejected: actor not loaded
+reason.actorUnloaded	flight stopped: actor unloaded
+reason.boundary	signal lost: reached the usable loaded-area/radio boundary
+reason.cameraAxes	flight stopped: rendered NiCamera axes/position differ from FPV target
+reason.cameraChanged	flight stopped: camera state changed
+reason.cameraRoot	flight stopped: unreadable camera root parent
+reason.cameraSolution	flight stopped: invalid camera root solution
+reason.collision	flight stopped: collision
+reason.collisionBudget	collision query: ignored-contact budget exhausted; flight cancelled without detonation
+reason.collisionInvalid	flight stopped: collision query invalid; cancelled without detonation
+reason.controls	TC could not take drone controls
+reason.grid	signal lost: loaded grid cannot cover both drone and pilot
+reason.hierarchy	flight stopped: unsupported camera hierarchy transform
+reason.loadingTimeout	flight stopped: world loading timed out; cancelled without detonation
+reason.mouse	begin rejected: incompatible mouse device/vtable
+reason.mouseChanged	flight stopped: mouse device changed
+reason.opticalCamera	flight stopped: missing or ambiguous optical NiCamera child
+reason.pilotChanged	flight stopped: pilot motion or sneak-input hold changed
+reason.pilotLost	begin rejected: pilot hold lost
+reason.signalStopped	flight stopped: signal lost; presentation finished without detonation
+reason.state	begin rejected: incompatible third-person state/vtable
+reason.streamingInvalid	flight stopped: world streaming state invalid; no detonation
+reason.timeout	launch transition: FPV readiness timed out
+reason.world	begin rejected: world streaming backend unavailable
+stage.black	launch transition: black, preparing FPV
+stage.blockedInteraction	launch blocked: active interaction
+stage.camera	attaching camera
+stage.create	creating drone
+stage.entered	launch entered
+stage.flying	flying
+stage.inputReady	load: input ready
+stage.motorUnavailable	motor sound unavailable; flight continues
+stage.noRelease	throw cancelled: no completed release
+stage.overlayOpen	FPV overlay open unavailable; flight continues
+stage.overlayRegister	FPV overlay registration unavailable; flight continues
+stage.pipboy	launch transition: pipboy opening
+stage.pose	operator pose: Pip-Boy active, standing/sneak stance preserved
+stage.projection	launch camera: release projection pending
+stage.throwAmbiguous	throw cancelled: ambiguous drone inventory change
+stage.throwInterrupted	throw cancelled: drone consumption was interrupted
+stage.visible	launch transition: FPV visible
+stage.waitAnimation	waiting for cancelled launch animation to settle
+mcm.invertKeyboardThrottle	Invert keyboard throttle
+mcm.invertKeyboardThrottleHelp	Swap the assigned increase/decrease throttle buttons. In hold mode the decrease binding supplies full throttle while held. Startup protection still applies. Applies to the next flight.
+mcm.invertKeyboardYaw	Invert keyboard yaw
+mcm.invertKeyboardYawHelp	Reverse the turn direction of the assigned left/right yaw buttons. Applies to the next flight.
+mcm.invertMouseRoll	Invert mouse roll (horizontal)
+mcm.invertMouseRollHelp	Reverse drone roll controlled by horizontal mouse movement. Applies to the next flight.
+mcm.invertMousePitch	Invert mouse pitch (vertical)
+mcm.invertMousePitchHelp	Reverse drone pitch controlled by vertical mouse movement. Applies to the next flight.
